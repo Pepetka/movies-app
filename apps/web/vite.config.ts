@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
 					}
 		},
 		define: {
-			__API_URL__: JSON.stringify(isProd ? env.API_URL : ''),
+			__API_URL__: JSON.stringify(isProd ? (env.API_URL ?? '') : ''),
 			__IS_PROD__: JSON.stringify(isProd)
 		}
 	};

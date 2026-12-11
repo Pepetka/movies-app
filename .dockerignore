@@ -15,7 +15,10 @@ build
 # Environment files
 .env
 .env.*
+**/.env
+**/.env.*
 !.env.example
+!**/.env.example
 
 # Git
 .git
