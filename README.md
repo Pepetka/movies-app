@@ -155,21 +155,11 @@ pnpm run db:grant-admin         # Назначить роль админа
 
 Все пакеты `private` и не публикуются в npm.
 
-## Production деплой с Docker
+## Production деплой с Docker и Caddy
 
-```bash
-# 1. Скопировать и настроить переменные окружения
-cp .env.example .env
-# Отредактировать .env (DOMAIN, CERTBOT_EMAIL, COOKIE_SECRET и др.)
-
-# 2. Получить SSL сертификат
-./scripts/init-letsencrypt.sh
-
-# 3. Запустить все сервисы
-docker compose up -d
-```
-
-Подробное руководство по развёртыванию: [docs/deployment.md](docs/deployment.md)
+Образы API и Web публикуются в GitHub Container Registry. На VPS их запускает Docker Compose,
+а Caddy принимает HTTPS и обновляет сертификаты автоматически.
+Подготовка VPS, настройка GitHub и первый запуск описаны в [руководстве по развёртыванию](docs/deployment.md).
 
 ## Структура проекта
 
@@ -248,8 +238,6 @@ docs/                           # Документация
 | `GOOGLE_CLIENT_SECRET`   | Google OAuth Client Secret                   | API            |
 | `GOOGLE_REDIRECT_URI`    | Callback URL для Google OAuth                | API            |
 | `POSTGRES_*`             | Настройки PostgreSQL                         | Docker         |
-| `DOMAIN`                 | Домен без протокола (yourdomain.com)         | nginx, certbot |
-| `CERTBOT_EMAIL`          | Email для Let's Encrypt                      | certbot        |
 | `GITHUB_REPOSITORY`      | Репозиторий для pull образов (username/repo) | Docker         |
 
 ### Development

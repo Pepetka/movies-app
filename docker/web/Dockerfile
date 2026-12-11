@@ -30,7 +30,7 @@ COPY packages/ui ./packages/ui
 COPY packages/typescript-config ./packages/typescript-config
 COPY packages/eslint-config ./packages/eslint-config
 
-ARG API_URL
+ARG API_URL=""
 ENV API_URL=${API_URL}
 
 RUN pnpm --filter web exec -- svelte-kit sync
